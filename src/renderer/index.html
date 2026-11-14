@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Семейный бюджет</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">₽</span>
+        <span class="brand-name">Семейный бюджет</span>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Разделы приложения">
+        <button class="tab" data-view="month" role="tab" aria-selected="true" aria-controls="view" aria-keyshortcuts="Alt+M">Месяц</button>
+        <button class="tab" data-view="rules" role="tab" aria-selected="false" aria-controls="view" aria-keyshortcuts="Alt+R">Регулярные</button>
+        <button class="tab" data-view="family" role="tab" aria-selected="false" aria-controls="view" aria-keyshortcuts="Alt+F">Семья</button>
+      </nav>
+
+      <div class="month-nav">
+        <button class="icon-btn" id="prev-month" aria-label="Предыдущий месяц" aria-keyshortcuts="Alt+ArrowLeft" title="Предыдущий месяц (Alt + стрелка влево)">‹</button>
+        <select class="field-input nav-select" id="year-select" aria-label="Год"></select>
+        <select class="field-input nav-select" id="month-select" aria-label="Месяц"></select>
+        <button class="icon-btn" id="next-month" aria-label="Следующий месяц" aria-keyshortcuts="Alt+ArrowRight" title="Следующий месяц (Alt + стрелка вправо)">›</button>
+        <button class="ghost-btn" id="today-btn">Сейчас</button>
+      </div>
+
+      <button class="icon-btn theme-btn" id="theme-toggle" aria-label="Переключить светлую и тёмную тему" aria-keyshortcuts="Alt+T" title="Переключить светлую и тёмную тему (Alt + T)">☾</button>
+    </header>
+
+    <main id="view" class="view-host" role="tabpanel" aria-live="polite"></main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <dialog id="app-dialog" class="dialog" aria-labelledby="dialog-title"></dialog>
+
+    <script src="../../dist/renderer/renderer.js"></script>
+  </body>
+</html>

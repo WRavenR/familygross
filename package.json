@@ -1,0 +1,36 @@
+{
+  "name": "family-gross",
+  "version": "1.0.0",
+  "description": "Family budget desktop app for Windows (Electron)",
+  "author": "FamilyGross",
+  "main": "dist/main/main.js",
+  "private": true,
+  "scripts": {
+    "build:main": "tsc -p tsconfig.main.json",
+    "build:preload": "esbuild src/preload.ts --bundle --outfile=dist/preload.js --platform=node --format=cjs --external:electron",
+    "build:renderer": "esbuild src/renderer/index.ts --bundle --outfile=dist/renderer/renderer.js --format=iife --target=chrome120",
+    "build": "npm run build:main && npm run build:preload && npm run build:renderer",
+    "start": "npm run build && electron .",
+    "dev": "electron .",
+    "test:unit": "vitest run test/unit",
+    "test:smoke": "vitest run test/smoke",
+    "test:integration": "vitest run test/integration",
+    "test:e2e": "node test/e2e/run.mjs",
+    "test": "npm run test:unit && npm run test:smoke && npm run test:integration && npm run test:e2e",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "verify:dist": "node test/dist/verify.mjs",
+    "icon": "powershell -NoProfile -File scripts/make-icon.ps1 && node scripts/make-icon-ico.mjs",
+    "dist": "npm run build && node --require ./scripts/eb-unlink-shim.cjs node_modules/electron-builder/out/cli/cli.js --win --config electron-builder.config.js",
+    "dist:portable": "npm run build && node --require ./scripts/eb-unlink-shim.cjs node_modules/electron-builder/out/cli/cli.js --win portable --config electron-builder.config.js",
+    "dist:installer": "npm run build && node --require ./scripts/eb-unlink-shim.cjs node_modules/electron-builder/out/cli/cli.js --win nsis --config electron-builder.config.js"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0",
+    "esbuild": "^0.24.0",
+    "playwright": "^1.48.0",
+    "rcedit": "^5.0.2",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}

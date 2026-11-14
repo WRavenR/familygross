@@ -1,0 +1,34 @@
+# Зависимости и артефакты сборки
+node_modules/
+dist/
+release/
+build-cache/
+.cache/
+tmp/
+
+# Локальные файлы правил и работы ИИ (не публикуются)
+PROJECT.md
+PROGRESS.md
+screenshots/
+*.log
+*.tmp
+
+# Секреты и локальная конфигурация
+.env
+.env.local
+.env.*.local
+secrets/
+*.local
+
+# Данные приложения и резервные копии
+budget.json
+budget.json.corrupt*
+budget.json.repaired*
+*.sqlite
+*.db
+backups/
+snapshots/
+
+# Системное
+.DS_Store
+Thumbs.db
