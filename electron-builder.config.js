@@ -60,7 +60,9 @@ module.exports = {
   appId: 'com.familygross.app',
   productName: 'Family Gross',
   directories: { output: 'release' },
-  files: ['dist/**/*', 'src/renderer/index.html', 'src/renderer/styles.css', 'package.json'],
+  // dist/win-unpacked — след предыдущей сборки, вглубь пакета оно не нужно:
+  // иначе app.asar раздувается до сотен мегабайт.
+  files: ['dist/**/*', '!dist/win-unpacked/**', 'src/renderer/index.html', 'src/renderer/styles.css', 'package.json'],
   afterExtract: removeElectronLicenseFiles,
   afterPack: editExecutableResources,
   win: {
