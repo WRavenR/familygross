@@ -1,35 +1,22 @@
-# Зависимости и артефакты сборки
-node_modules/
-dist/
-release/
-installer/
-build-cache/
-.cache/
-tmp/
+# Артефакты сборки — не входят в исходники
+/target
+/release
+/gen
 
-# Локальные файлы правил и работы ИИ (не публикуются)
-PROJECT.md
-PROGRESS.md
-screenshots/
-*.log
-*.tmp
+# Внутренние документы проекта (личные пути и детали машины; не для публикации)
+/PROJECT.md
+/PROGRESS.md
+/VERIFICATION.md
 
-# Секреты и локальная конфигурация
+# Данные и секреты (могут появиться при локальных прогонах)
 .env
-.env.local
-.env.*.local
-secrets/
-*.local
-
-# Данные приложения и резервные копии
+.env.*
 budget.json
-budget.json.corrupt*
-budget.json.repaired*
-*.sqlite
-*.db
+*.corrupt
+*.repaired
 backups/
-snapshots/
 
-# Системное
-.DS_Store
+# Зависимости и мусор ОС
+node_modules/
 Thumbs.db
+desktop.ini
