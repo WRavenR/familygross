@@ -32,15 +32,15 @@
 
 1. Скачайте последний установщик из
    [Releases](https://github.com/WRavenR/familygross/releases)
-   (`FamilyGross-rs-1.0.0-setup.exe`).
+   (`FamilyGross-rs-2.0.0-setup.exe`).
 2. Запустите его. Программа установится в каталог пользователя
    (`%LOCALAPPDATA%\Programs\FamilyGross`), права администратора не нужны.
 3. Если предыдущая версия уже установлена, установщик найдёт её и обновит на месте —
    данные бюджета сохранятся.
 
-## Что изменилось в версии 1.0.0
+## Что изменилось в версии 2.0.0
 
-Версия 1.0.0 переписана на Rust/Tauri и заменила прежнюю Electron-версию приложения:
+Версия 2.0.0 переписана на Rust/Tauri и заменила прежнюю Electron-версию приложения:
 
 - установщик ~2 МБ вместо ~378 МБ — приложение больше не тянет за собой Node.js runtime;
 - интерфейс, горячие клавиши и поведение перенесены один в один;
@@ -55,7 +55,7 @@
 
 ```powershell
 cargo build --release          # target\release\familygross.exe
-makensis build\installer.nsi   # release\FamilyGross-rs-1.0.0-setup.exe
+makensis build\installer.nsi   # release\FamilyGross-rs-2.0.0-setup.exe
 cargo test                     # 64 теста
 node test\e2e.mjs              # e2e: нужен запуск приложения с --remote-debugging-port=9222
 ```

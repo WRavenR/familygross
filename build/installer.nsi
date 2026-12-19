@@ -5,15 +5,15 @@
 ; а установка выполняется в тот же каталог (если каталог не задан явно через /D=).
 Unicode true
 Name "Семейный бюджет"
-OutFile "..\release\FamilyGross-rs-1.0.0-setup.exe"
+OutFile "..\release\FamilyGross-rs-2.0.0-setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\FamilyGross"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
 
-VIProductVersion "1.0.0.0"
+VIProductVersion "2.0.0.0"
 VIAddVersionKey "ProductName" "Семейный бюджет"
-VIAddVersionKey "ProductVersion" "1.0.0"
-VIAddVersionKey "FileVersion" "1.0.0"
+VIAddVersionKey "ProductVersion" "2.0.0"
+VIAddVersionKey "FileVersion" "2.0.0"
 VIAddVersionKey "CompanyName" "FamilyGross"
 VIAddVersionKey "LegalCopyright" "FamilyGross"
 VIAddVersionKey "FileDescription" "Семейный бюджет — установщик"
@@ -109,7 +109,7 @@ Section "Семейный бюджет" SecApp
   WriteUninstaller "$INSTDIR\Uninstall семейный бюджет.exe"
 
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\FamilyGrossRS" "DisplayName" "Семейный бюджет"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\FamilyGrossRS" "DisplayVersion" "1.0.0"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\FamilyGrossRS" "DisplayVersion" "2.0.0"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\FamilyGrossRS" "Publisher" "FamilyGross"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\FamilyGrossRS" "DisplayIcon" "$INSTDIR\familygross.exe"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\FamilyGrossRS" "InstallLocation" "$INSTDIR"
